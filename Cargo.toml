@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/aegis-types",
     "crates/aegis-kernel",
+    "crates/aegis-crypto-inventory",
 ]
 
 [workspace.package]
