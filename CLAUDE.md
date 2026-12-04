@@ -1,6 +1,6 @@
 # CLAUDE.md — QLB AEGIS
 
-Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engineering Group). Read `README.md` and `docs/architecture.md` first; the non-negotiable rules in `docs/architecture.md` override anything here.
+Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engineering Group). Read `README.md`, `docs/architecture.md` and `docs/agentic-architecture.md` (the agent-system specification and open decisions) first; the non-negotiable rules in `docs/architecture.md` override anything here.
 
 ## What this repo is
 
