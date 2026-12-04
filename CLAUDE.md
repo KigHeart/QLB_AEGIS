@@ -1,6 +1,6 @@
 # CLAUDE.md — QLB AEGIS
 
-Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engineering Group). Read `README.md`, `docs/architecture.md` and `docs/agentic-architecture.md` (the agent-system specification and open decisions) first; the non-negotiable rules in `docs/architecture.md` override anything here.
+Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engineering Group). Read `docs/aegis-charter.md` first: it is the authoritative statement of what AEGIS is and overrides every other document. Then `README.md` and `docs/architecture.md`; the non-negotiable rules in `docs/architecture.md` override anything here.
 
 ## What this repo is
 
@@ -35,21 +35,13 @@ All three must pass before a crate is called done. CI runs the same commands. Ad
 - Dependencies are few, well-known and justified in the crate's docs (e.g. `sha2` for hashing). Never hand-roll cryptographic primitives.
 - Model output is untrusted. Authority is enforced outside the model; role prompts are not security boundaries.
 
-## Work queue (update when a crate lands)
+## Work plan (spec first)
 
-Status as of 4 December 2026. Existing: `aegis-types`, `aegis-kernel`, `aegis-workflow`, `aegis-agent`, `aegis-crypto-inventory`, `aegis-journal`. Next crate to start is the first `not started` row below, unless the owner says otherwise.
+**Do not add crates until the specifications are settled.** The owner has set the architecture in `docs/aegis-charter.md`. The plan is: write AEGIS-001 to AEGIS-009 one at a time (table in the charter, section 7), then map every existing crate against them (keep, redesign or remove), then implement, one crate at a time under the rules above.
 
-| Order | Crate | Purpose | Status |
-|---|---|---|---|
-| 1 | `aegis-journal` | Durable, hash-chained, crash-recoverable `EventStore` and `NonceStore` | done: single-node file journal, 38 tests; no replication, compaction or head anchoring |
-| 2 | `aegis-gateway` | Tool gateway implementing `aegis_agent::ToolGateway`: schema-validated tool calls, each authorised by `AuthorityKernel` and journaled | not started |
-| 3 | `aegis-provider` | Model adapters implementing `ModelProvider` (provider-neutral, untrusted output, retries, budgets) | not started |
-| 4 | `aegis-specialists` | Concrete specialist agent contracts (role prompts, objectives, tool allowlists, acceptance criteria) for the twelve roles, v0.1 starting with seven | not started |
-| 5 | `aegis-orchestrator` | Director that decomposes objectives into tasks, assigns specialists, runs them via `run_agent`, records evidence through the workflow | not started |
-| 6 | `aegis-permits` | Real signed, scoped, expiring permits implementing `PermitVerifier` | not started |
-| 7 | `aegis-evidence` | Evidence gates and independent-review acceptance policy | not started |
-| 8 | `aegis-sandbox` | Isolated workspace and constrained command execution | not started |
-| 9 | `aegis-crypto-agility` | Candidate/approved/active suite registry, downgrade resistance, migration lifecycle | not started |
+Existing code is an implementation to audit, not the authority. `aegis-journal` (branch `claude/aegis-journal`) is complete and tested but its fit is provisional until AEGIS-004 and AEGIS-008 define what must be stored. The earlier crate queue (gateway, provider, specialists, orchestrator, permits, evidence, sandbox, crypto-agility) is withdrawn; those crates return only as the specifications require.
+
+Specification status: none written yet. Next: AEGIS-001, then AEGIS-002.
 
 ## Domain reminders
 

@@ -1,6 +1,8 @@
 # Agentic Architecture
 
-Status: **draft v0.1 for owner review**, 4 December 2026. This document specifies how AEGIS agents are organised and how they run. It extends `docs/architecture.md`; the non-negotiable rules there still govern. "Exists" means implemented in this repo today; everything else is specified, not built.
+> **Superseded in framing by `docs/aegis-charter.md`.** This draft is runtime-centric. It is kept as input to AEGIS-003 (specialists), AEGIS-005 (authority) and AEGIS-006 (tools); its control-plane/agent-plane split, gateway rules and trust boundaries may carry over, but its crate map and build order are void. It lacks the domain model, execution kernel and crypto-dependency graph the charter requires.
+
+Status: **draft v0.1, superseded in part**, 4 December 2026. This document specifies how AEGIS agents are organised and how they run. It extends `docs/architecture.md`; the non-negotiable rules there still govern. "Exists" means implemented in this repo today; everything else is specified, not built.
 
 ## 1. What AEGIS is
 
