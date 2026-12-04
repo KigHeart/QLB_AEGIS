@@ -3,7 +3,7 @@
 #![forbid(unsafe_code)]
 
 /// Stable identifier for an engineering task.
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct TaskId(pub String);
 
 /// Stable identifier for an agent instance.
