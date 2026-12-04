@@ -86,9 +86,15 @@ pub struct ToolCall {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ModelResponse {
     /// The model has completed its turn without requesting tools.
-    Final { content: String },
+    Final {
+        /// Final response content.
+        content: String,
+    },
     /// The model requests one or more controlled tool operations.
-    ToolCalls { calls: Vec<ToolCall> },
+    ToolCalls {
+        /// Requested operations; each is checked against the contract and gateway.
+        calls: Vec<ToolCall>,
+    },
 }
 
 /// Provider failure. Implementations should avoid embedding secrets in details.
