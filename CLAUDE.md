@@ -1,10 +1,10 @@
 # CLAUDE.md — QLB AEGIS
 
-Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engineering Group). Read `docs/aegis-charter.md` first: it is the authoritative statement of what AEGIS is and overrides every other document. Then `README.md` and `docs/architecture.md`; the non-negotiable rules in `docs/architecture.md` override anything here.
+Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engineering Group). Read `docs/aegis-charter.md` first: it is the authoritative statement of what AEGIS is and overrides every other document. Then `README.md` and `docs/architecture.md` for repository context; where the older architecture document conflicts with the charter, the charter wins.
 
 ## What this repo is
 
-AEGIS is an **agentic AI system**: specialist agents that actually run, reason through a model, call tools and produce evidence. Infrastructure crates exist to bound and record those agents, not to replace them; keep the queue weighted toward getting real agents running end to end. It is a Rust-native agentic engineering runtime for QALABASH cryptography and PQC crypto-agility: bounded specialist agents, scoped authority, durable evidence, independent assurance. It is built from scratch and provider-independent. It is **not** production-ready, and nothing here may claim otherwise.
+AEGIS is an **autonomous cryptographic research and engineering organisation** for QALABASH, implemented on a reusable Rust-native agent execution runtime. Specialist agents research, design, implement, attack and assure cryptographic systems. The runtime bounds, coordinates and records their work; it does not replace the specialist organisation. AEGIS is built from scratch and provider-independent. It is **not** production-ready, and nothing here may claim otherwise.
 
 ## How to work here
 
@@ -39,9 +39,9 @@ All three must pass before a crate is called done. CI runs the same commands. Ad
 
 **Do not add crates until the specifications are settled.** The owner has set the architecture in `docs/aegis-charter.md`. The plan is: write AEGIS-001 to AEGIS-009 one at a time (table in the charter, section 7), then map every existing crate against them (keep, redesign or remove), then implement, one crate at a time under the rules above.
 
-Existing code is an implementation to audit, not the authority. `aegis-journal` (branch `claude/aegis-journal`) is complete and tested but its fit is provisional until AEGIS-004 and AEGIS-008 define what must be stored. The earlier crate queue (gateway, provider, specialists, orchestrator, permits, evidence, sandbox, crypto-agility) is withdrawn; those crates return only as the specifications require.
+Existing code is an implementation to audit, not the authority. `aegis-journal` (branch `claude/aegis-journal`) has a single-node file-journal implementation and a substantial test suite; its architectural fit remains provisional until AEGIS-004 and AEGIS-008 define what must be stored. The latest branch commit has no confirmed CI result in this review. The earlier crate queue (gateway, provider, specialists, orchestrator, permits, evidence, sandbox, crypto-agility) is withdrawn; those crates return only as the specifications require.
 
-Specification status: AEGIS-001 drafted (`docs/specs/`). Next: AEGIS-002. Reading A (organisation on a reusable runtime) is adopted as the working decision.
+Specification status: AEGIS-001 draft exists at `docs/specs/AEGIS-001-mission-and-boundaries.md` and awaits owner review. Do not start AEGIS-002 until AEGIS-001 is reviewed and approved. Reading A (organisation on a reusable runtime) is the owner's confirmed working decision.
 
 ## Domain reminders
 
