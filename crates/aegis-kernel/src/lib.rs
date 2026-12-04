@@ -2,7 +2,7 @@
 
 #![forbid(unsafe_code)]
 
-use aegis_types::{Capability, TaskId, WorkPermit};
+use aegis_types::{AgentId, Capability, TaskId, WorkPermit};
 
 /// Permit signature verification is supplied by a separately reviewed implementation.
 pub trait PermitVerifier {
@@ -24,9 +24,11 @@ pub trait NonceStore {
     ) -> Result<(), NonceStoreError>;
 }
 
-/// Context requested by an agent action.
+/// Identity and resource context for a requested agent action.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ActionContext<'a> {
+    /// Authenticated agent identity supplied by the worker host.
+    pub agent_id: &'a AgentId,
     /// Task being acted upon.
     pub task_id: &'a TaskId,
     /// Repository being accessed.
@@ -46,6 +48,8 @@ pub enum AuthorizationError {
     InvalidSignature,
     /// Permit has expired.
     Expired,
+    /// Permit belongs to another agent.
+    WrongAgent,
     /// Permit is for another task.
     WrongTask,
     /// Repository scope does not match.
@@ -87,6 +91,9 @@ where
         if action.now_unix >= permit.expires_at_unix {
             return Err(AuthorizationError::Expired);
         }
+        if &permit.agent_id != action.agent_id {
+            return Err(AuthorizationError::WrongAgent);
+        }
         if &permit.task_id != action.task_id {
             return Err(AuthorizationError::WrongTask);
         }
@@ -103,5 +110,93 @@ where
         self.nonces
             .consume_once(&permit.nonce, permit.expires_at_unix)
             .map_err(|_| AuthorizationError::ReplayOrJournalFailure)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashSet;
+
+    use aegis_types::{AgentId, Capability, PermitId, TaskId, WorkPermit};
+
+    use super::{
+        ActionContext, AuthorizationError, AuthorityKernel, NonceStore, NonceStoreError,
+        PermitVerifier,
+    };
+
+    struct AcceptSignatures;
+
+    impl PermitVerifier for AcceptSignatures {
+        fn verify(&self, _permit: &WorkPermit) -> bool {
+            true
+        }
+    }
+
+    #[derive(Default)]
+    struct MemoryNonces(HashSet<String>);
+
+    impl NonceStore for MemoryNonces {
+        fn consume_once(
+            &mut self,
+            nonce: &str,
+            _expires_at_unix: u64,
+        ) -> Result<(), NonceStoreError> {
+            if self.0.insert(nonce.to_owned()) {
+                Ok(())
+            } else {
+                Err(NonceStoreError)
+            }
+        }
+    }
+
+    fn permit() -> WorkPermit {
+        WorkPermit {
+            permit_id: PermitId("permit-1".to_owned()),
+            agent_id: AgentId("rust-worker-1".to_owned()),
+            task_id: TaskId("task-1".to_owned()),
+            repository: "KigHeart/QLB_AEGIS".to_owned(),
+            branch: "work/task-1".to_owned(),
+            capabilities: vec![Capability::WriteBranch],
+            expires_at_unix: 2_000,
+            nonce: "nonce-1".to_owned(),
+            signature: vec![1],
+        }
+    }
+
+    fn action<'a>(agent_id: &'a AgentId, task_id: &'a TaskId) -> ActionContext<'a> {
+        ActionContext {
+            agent_id,
+            task_id,
+            repository: "KigHeart/QLB_AEGIS",
+            branch: "work/task-1",
+            capability: Capability::WriteBranch,
+            now_unix: 1_000,
+        }
+    }
+
+    #[test]
+    fn valid_scoped_permit_is_accepted_once() {
+        let agent = AgentId("rust-worker-1".to_owned());
+        let task = TaskId("task-1".to_owned());
+        let mut kernel = AuthorityKernel::new(AcceptSignatures, MemoryNonces::default());
+        let permit = permit();
+
+        assert_eq!(kernel.authorize(&permit, &action(&agent, &task)), Ok(()));
+        assert_eq!(
+            kernel.authorize(&permit, &action(&agent, &task)),
+            Err(AuthorizationError::ReplayOrJournalFailure)
+        );
+    }
+
+    #[test]
+    fn permit_cannot_be_used_by_another_agent() {
+        let agent = AgentId("different-worker".to_owned());
+        let task = TaskId("task-1".to_owned());
+        let mut kernel = AuthorityKernel::new(AcceptSignatures, MemoryNonces::default());
+
+        assert_eq!(
+            kernel.authorize(&permit(), &action(&agent, &task)),
+            Err(AuthorizationError::WrongAgent)
+        );
     }
 }
