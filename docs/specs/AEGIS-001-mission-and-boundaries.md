@@ -1,6 +1,6 @@
 # AEGIS-001: Mission and System Boundaries
 
-Status: **draft for owner review**, 4 December 2026. Governed by `docs/aegis-charter.md`. Establishes exactly what AEGIS is and is not. Later specifications (AEGIS-002 to -009) must not contradict it; if one needs to, this document is amended first.
+Status: **approved by owner**, 4 December 2026. Approval authorises AEGIS-002 to proceed; it does not certify implementation conformance. Governed by `docs/aegis-charter.md`. Establishes exactly what AEGIS is and is not. Later specifications (AEGIS-002 to -009) must not contradict it; if one needs to, this document is amended first.
 
 Terms: MUST, MUST NOT and MAY are used in their RFC 2119 sense.
 
