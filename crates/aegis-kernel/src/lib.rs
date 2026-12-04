@@ -116,7 +116,7 @@ mod tests {
     use aegis_types::{AgentId, Capability, PermitId, TaskId, WorkPermit};
 
     use super::{
-        ActionContext, AuthorizationError, AuthorityKernel, NonceStore, NonceStoreError,
+        ActionContext, AuthorityKernel, AuthorizationError, NonceStore, NonceStoreError,
         PermitVerifier,
     };
 
