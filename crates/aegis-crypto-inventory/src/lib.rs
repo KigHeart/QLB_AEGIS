@@ -172,8 +172,8 @@ impl CryptoInventory {
 #[cfg(test)]
 mod tests {
     use super::{
-        CryptoAsset, CryptoAssetId, CryptoInventory, DataLifetime, InventoryError,
-        LifecycleStatus, PrimitiveKind, SecurityAssessment,
+        CryptoAsset, CryptoAssetId, CryptoInventory, DataLifetime, InventoryError, LifecycleStatus,
+        PrimitiveKind, SecurityAssessment,
     };
 
     fn asset(id: &str) -> CryptoAsset {
