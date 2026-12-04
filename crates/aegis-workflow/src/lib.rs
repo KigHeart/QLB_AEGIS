@@ -257,15 +257,16 @@ impl<S: EventStore> WorkflowEngine<S> {
 }
 
 /// Rebuild a task snapshot and validate event order and state transitions.
-pub fn replay(
-    task_id: &TaskId,
-    events: &[EventEnvelope],
-) -> Result<TaskSnapshot, WorkflowError> {
+pub fn replay(task_id: &TaskId, events: &[EventEnvelope]) -> Result<TaskSnapshot, WorkflowError> {
     let Some(first) = events.first() else {
         return Err(WorkflowError::NotFound);
     };
 
-    let WorkflowEvent::TaskCreated { task_id: created_id, .. } = &first.event else {
+    let WorkflowEvent::TaskCreated {
+        task_id: created_id,
+        ..
+    } = &first.event
+    else {
         return Err(WorkflowError::CorruptHistory);
     };
     if created_id != task_id || first.revision != 1 {
@@ -281,9 +282,7 @@ pub fn replay(
     };
 
     for envelope in events.iter().skip(1) {
-        if envelope.revision != snapshot.revision + 1
-            || envelope.event.task_id() != task_id
-        {
+        if envelope.revision != snapshot.revision + 1 || envelope.event.task_id() != task_id {
             return Err(WorkflowError::CorruptHistory);
         }
 
@@ -363,13 +362,27 @@ mod tests {
 
         engine.create_task(task.clone(), 100).expect("create");
         engine
-            .transition(&task, TaskState::Ready, actor.clone(), "Dependencies met".to_owned())
+            .transition(
+                &task,
+                TaskState::Ready,
+                actor.clone(),
+                "Dependencies met".to_owned(),
+            )
             .expect("ready");
         engine
-            .assign_agent(&task, AgentId("pqc-researcher".to_owned()), AgentRole::PqcCryptanalysis)
+            .assign_agent(
+                &task,
+                AgentId("pqc-researcher".to_owned()),
+                AgentRole::PqcCryptanalysis,
+            )
             .expect("assign");
         engine
-            .transition(&task, TaskState::Running, actor, "Begin research".to_owned())
+            .transition(
+                &task,
+                TaskState::Running,
+                actor,
+                "Begin research".to_owned(),
+            )
             .expect("running");
 
         let snapshot = engine.snapshot(&task).expect("replay");
