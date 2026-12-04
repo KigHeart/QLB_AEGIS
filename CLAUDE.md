@@ -4,7 +4,7 @@ Working rules for Claude in this repository. Owner: Kiprop arap Yego (Tilil Engi
 
 ## What this repo is
 
-AEGIS is a Rust-native agentic engineering runtime for QALABASH cryptography and PQC crypto-agility: bounded specialist agents, scoped authority, durable evidence, independent assurance. It is built from scratch and provider-independent. It is **not** production-ready, and nothing here may claim otherwise.
+AEGIS is an **agentic AI system**: specialist agents that actually run, reason through a model, call tools and produce evidence. Infrastructure crates exist to bound and record those agents, not to replace them; keep the queue weighted toward getting real agents running end to end. It is a Rust-native agentic engineering runtime for QALABASH cryptography and PQC crypto-agility: bounded specialist agents, scoped authority, durable evidence, independent assurance. It is built from scratch and provider-independent. It is **not** production-ready, and nothing here may claim otherwise.
 
 ## How to work here
 
@@ -42,10 +42,14 @@ Status as of 4 December 2026. Existing: `aegis-types`, `aegis-kernel`, `aegis-wo
 | Order | Crate | Purpose | Status |
 |---|---|---|---|
 | 1 | `aegis-journal` | Durable, hash-chained, crash-recoverable `EventStore` and `NonceStore` | done: single-node file journal, 38 tests; no replication, compaction or head anchoring |
-| 2 | `aegis-permits` | Real signed, scoped, expiring permits implementing `PermitVerifier` | not started |
-| 3 | `aegis-evidence` | Evidence gates and independent-review acceptance policy | not started |
-| 4 | `aegis-crypto-agility` | Candidate/approved/active suite registry, downgrade resistance, migration lifecycle | not started |
-| 5 | `aegis-sandbox` | Isolated workspace and constrained command execution | not started |
+| 2 | `aegis-gateway` | Tool gateway implementing `aegis_agent::ToolGateway`: schema-validated tool calls, each authorised by `AuthorityKernel` and journaled | not started |
+| 3 | `aegis-provider` | Model adapters implementing `ModelProvider` (provider-neutral, untrusted output, retries, budgets) | not started |
+| 4 | `aegis-specialists` | Concrete specialist agent contracts (role prompts, objectives, tool allowlists, acceptance criteria) for the twelve roles, v0.1 starting with seven | not started |
+| 5 | `aegis-orchestrator` | Director that decomposes objectives into tasks, assigns specialists, runs them via `run_agent`, records evidence through the workflow | not started |
+| 6 | `aegis-permits` | Real signed, scoped, expiring permits implementing `PermitVerifier` | not started |
+| 7 | `aegis-evidence` | Evidence gates and independent-review acceptance policy | not started |
+| 8 | `aegis-sandbox` | Isolated workspace and constrained command execution | not started |
+| 9 | `aegis-crypto-agility` | Candidate/approved/active suite registry, downgrade resistance, migration lifecycle | not started |
 
 ## Domain reminders
 
