@@ -134,5 +134,5 @@ After AEGIS-001 to -009: map every existing crate against them, then decide keep
 ## 8. Open questions
 
 - **Q1 — Resolved, 4 December 2026:** The owner confirms interpretation A: AEGIS is an autonomous cryptographic engineering organisation implemented on a reusable runtime.
-- **Q2 — Resolved:** AEGIS-001 is the first specification. Drafted at docs/specs/AEGIS-001-mission-and-boundaries.md and awaiting owner review.
+- **Q2 — Resolved, 4 December 2026:** AEGIS-001 was approved by the owner; AEGIS-002 is the next specification.
 - **Q3 — Open:** Which AJENTIR v0.2 elements are normative for AEGIS and which are inspiration only? AEGIS-004 must explicitly adopt, adapt or reject each relevant mechanism.
