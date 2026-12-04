@@ -17,11 +17,7 @@ pub struct NonceStoreError;
 /// Durable, atomic nonce consumption prevents permit replay.
 pub trait NonceStore {
     /// Consume a nonce once. Implementations must be durable and concurrency-safe.
-    fn consume_once(
-        &mut self,
-        nonce: &str,
-        expires_at_unix: u64,
-    ) -> Result<(), NonceStoreError>;
+    fn consume_once(&mut self, nonce: &str, expires_at_unix: u64) -> Result<(), NonceStoreError>;
 }
 
 /// Identity and resource context for a requested agent action.
