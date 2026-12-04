@@ -57,6 +57,8 @@ A sixth, cross-cutting duty: **R6 Evolve**. AEGIS plans and tests migrations of 
 
 Crossing the boundary inward (a paper, a repo file, a tool output) never grants authority. Crossing outward (a branch, a report, a pull request) is always a recorded, scoped act.
 
+At the system boundary, AEGIS MUST be able to maintain linked records for programmes, objectives, tasks, assignments, agent specifications, permits, cryptographic assets and constructions, suites, dependencies, assumptions, security claims, threats, vulnerabilities, design specifications, code changes, experiments, tests, formal results, reviews, evidence artifacts, decisions, runs, execution steps, effects, checkpoints and costs. Their authoritative schemas and lifecycle rules belong to AEGIS-002, -004, -005, -007 and -008.
+
 ## 5. Actors
 
 - **Human authorities:** set objectives and policy, approve reserved decisions, accept residual risk, hold keys that authorise permits and releases.
@@ -76,6 +78,21 @@ AEGIS MUST NOT make or finalise these; it MAY prepare recommendations with evide
 6. Granting or widening any agent's authority beyond the policy the owner has set.
 7. Any action involving real funds or production keys.
 
+### 6.1 Autonomy levels
+
+Autonomy is a granted capability ceiling, not a measure of model intelligence. The runtime and authority policy determine the maximum level for each identity and task.
+
+| Level | Permitted activity | Boundary |
+|---|---|---|
+| A0 — Observe | Read approved context and report | Read scope only |
+| A1 — Analyse | Research, reason, run non-mutating analysis | Approved objective and resource budget |
+| A2 — Propose | Produce specifications, task plans, patches and recommendations | Outputs remain proposals until validated |
+| A3 — Modify | Change assigned isolated workspaces and run approved tests | Scoped branch, paths, tools and permits |
+| A4 — Assure | Attack, test and independently verify work | Separate identity, evidence and review context |
+| A5 — Approve or release | Accept residual risk, promote a suite or release production artifacts | Human authority only |
+
+An agent MUST NOT infer a higher level from task urgency, previous success, prompt wording or model capability. AEGIS MAY autonomously schedule work within an approved objective, but programme creation, acceptance-policy changes, suite promotion, residual-risk acceptance and release remain human-reserved decisions.
+
 ## 7. Invariants
 
 These hold for the whole system. Each must be enforceable and testable by a later specification; the owning specification is in brackets.
@@ -87,8 +104,8 @@ These hold for the whole system. Each must be enforceable and testable by a late
 - **INV-5 No ambient authority.** A worker has no repository, shell, network, filesystem or credential access except through the gateway under a permit. [005, 006]
 - **INV-6 Evidence before acceptance.** An outcome is accepted only when its acceptance policy is satisfied by recorded, integrity-protected evidence. [008]
 - **INV-7 A build is not a proof.** Compilation and passing tests never count as cryptographic assurance; each claim names the property and the evidence that supports exactly it. [008]
-- **INV-8 Nothing unrecorded happened.** Every state change, tool intent and result, permit, review and decision is in the ledger; recovery is from the ledger, not agent memory. [004, 008]
-- **INV-9 Reproducibility.** A recorded run can be replayed or re-derived from its recorded inputs, tool results and model identity. [004]
+- **INV-8 Durable action record.** Every AEGIS-controlled state transition, permit, review, decision, tool intent and observed tool result MUST be durably recorded. Non-pure external effects require a durable intent before execution and a recorded result or explicit unknown-outcome state. Recovery is from durable records, not agent memory. [004, 008]
+- **INV-9 Replay and reconstruction.** AEGIS MUST reconstruct committed state and frontier from durable records and reuse recorded model responses and tool results. It MUST NOT claim bit-for-bit deterministic re-execution of an unrecorded model call or an unknown external effect. [004]
 - **INV-10 Bounded execution.** Every run has finite budgets for turns, tool calls, time and cost; exhaustion ends the run with a recorded reason. [004, 006]
 - **INV-11 Blocking findings block.** An open blocking finding (for example TR-006) prevents acceptance of any claim that depends on the affected construction. [008, 009]
 - **INV-12 Agility preserves meaning.** A change to a cryptographic component is accepted only if it preserves the system-level security properties that depended on it. [007]
@@ -117,17 +134,67 @@ Out of scope for AEGIS's guarantees: a fully compromised host, a lying disk, and
 
 AEGIS is successful when, for a given QALABASH objective, it can show end to end and from the ledger alone: the objective, the plan, every specialist's contribution and permit, the evidence produced, the independent review, the gate decision and the human approvals; and an independent party can reproduce the key results. It is **not** successful merely because agents produced code that compiles.
 
-First demonstrable milestone (to be elaborated in AEGIS-009): reproduce and independently confirm the TR-006 commitment recovery, ending in a recorded blocking finding.
+### 9.1 Objective lifecycle
+
+An engineering objective proceeds through the applicable stages below. The programme policy determines which stages and evidence obligations apply; an agent MUST NOT skip a required stage because it reports confidence.
+
+1. Programme definition and human approval.
+2. Discovery: source, literature, cryptographic inventory and dependency analysis.
+3. Problem definition: requirements, threat model, security properties and acceptance criteria.
+4. Research: construction analysis, assumption review, attacks and candidate evaluation.
+5. Design: specification, interfaces, invariants and proof obligations.
+6. Independent design review and any required human review.
+7. Implementation in an isolated, assigned workspace.
+8. Verification: reproducible tests, attacks, formal results and independent review.
+9. Evidence-gate decision and human decision where reserved.
+10. Integration candidate, release dossier and human release decision.
+11. Maintenance, vulnerability response, deprecation and migration.
+
+### 9.2 System quality objectives
+
+The detailed requirements belong to later specifications, but the system MUST be designed to provide:
+
+- **Correctness:** operational success is distinct from cryptographic correctness; acceptance criteria identify the exact property being evaluated.
+- **Durability:** committed work survives process termination and redeployment; committed state is not applied twice.
+- **Inspectability:** authorised reviewers can inspect, diff, edit and fork relevant work and evidence.
+- **Reproducibility:** model identity, model version, request context, tool versions, parameters, results and execution lineage are recorded to the extent required to reproduce or re-derive a result.
+- **Provider independence:** replacing a model provider does not destroy AEGIS state, policy or authority.
+- **Containment:** workers have no ambient host, repository, network or credential authority.
+- **Resource governance:** every run and programme has explicit time, compute, tool and monetary budgets; exhaustion is durable and inspectable.
+- **Honest uncertainty:** the system distinguishes proven, tested, assumed, refuted and unknown claims.
+
+Cost optimisation MUST NOT silently lower the security or evidence standard.
+
+### 9.3 Initial operating profile
+
+The first operating profile is a controlled research and engineering environment using non-production repositories, test fixtures, reproducible experiments and isolated workspaces. AEGIS MUST NOT require live wallet credentials, production keys or production transaction authority.
+
+The first operational milestone SHOULD be the reproduction and independent confirmation of the TR-006 commitment-recovery finding. This demonstrates objective management, bounded research execution, artifact capture, independent reproduction and blocking-finding propagation. It does not demonstrate a secure replacement commitment.
 
 ## 10. Assumptions and dependencies
 
 - A1 Models are fallible reasoning tools whose capability varies by role; no single model is trusted for assurance.
 - A2 Human cryptographers are available for high-consequence review.
 - A3 The QALABASH repository remains the source of truth for the protocol; AEGIS proposes, humans merge.
-- A4 The execution environment can provide process isolation, resource limits and durable storage; production hardening is a later concern.
+- A4 The initial development environment can provide process isolation, resource limits and durable storage. Multi-host availability, replication, external head anchoring and production hardening are separate engineering requirements, not assumed capabilities.
 - A5 AEGIS operates a permissioned, test-asset development setting until an external audit and a human production decision say otherwise.
 
-## 11. Traceability to later specifications
+## 11. Acceptance criteria for AEGIS-001
+
+This specification is ready for approval when:
+
+1. The organisation-on-a-reusable-runtime interpretation is accepted.
+2. The system boundary, external parties and accountable human authorities are explicit.
+3. Permitted autonomy and human-reserved decisions are unambiguous.
+4. Research, engineering and assurance separation is enforceable by later specifications.
+5. The mission lifecycle is sufficient to derive the specialist and QALABASH workflows.
+6. The invariants are assigned to later specifications and can be given verification methods.
+7. The non-goals prevent drift into a generic coding agent, autonomous releaser or production custodian.
+8. Open questions are answered or explicitly assigned to a later specification.
+
+Approval of AEGIS-001 does not certify that the implementation conforms. Conformance requires the later specifications, implementation and verification evidence.
+
+## 12. Traceability to later specifications
 
 | Topic | Elaborated in |
 |---|---|
@@ -140,7 +207,7 @@ First demonstrable milestone (to be elaborated in AEGIS-009): reproduce and inde
 | Evidence integrity, acceptance gates, reproducibility | AEGIS-008 |
 | QALABASH missions and the first milestone | AEGIS-009 |
 
-## 12. Open questions
+## 13. Open questions
 
 - **Q-001-1:** Is the owner the only human authority at present, or are others designated? This fixes who may approve section 6 items and shapes AEGIS-005.
 - **Q-001-2:** Does AEGIS also serve other Tilil cryptographic or agentic projects later (the charter hints at a reusable platform)? If yes, the runtime/organisation split must be explicit in AEGIS-004.
