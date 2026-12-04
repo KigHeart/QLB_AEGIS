@@ -4,6 +4,7 @@ members = [
     "crates/aegis-types",
     "crates/aegis-kernel",
     "crates/aegis-crypto-inventory",
+    "crates/aegis-workflow",
 ]
 
 [workspace.package]
