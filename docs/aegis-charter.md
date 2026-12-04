@@ -14,7 +14,7 @@ It has three identities, which are distinct responsibilities with different perm
 2. **Engineering organisation:** turns validated research into specifications, implementations, integrations and migration plans.
 3. **Independent assurance organisation:** attacks, tests, verifies and evaluates work before it can be accepted.
 
-**Interpretation (A, implemented on a reusable runtime):** AEGIS is an autonomous cryptographic engineering *organisation* with specialist departments, central coordination and authority, research programmes, engineering projects, assurance functions and persistent institutional memory, able to run long programmes and not only single tasks. It is built on a reusable agent runtime; the QALABASH organisation is configured on top of that runtime. This is the working assumption pending the owner's explicit confirmation (Q1, section 8).
+**Interpretation (A, implemented on a reusable runtime):** AEGIS is an autonomous cryptographic engineering *organisation* with specialist departments, central coordination and authority, research programmes, engineering projects, assurance functions and persistent institutional memory, able to run long programmes and not only single tasks. It is built on a reusable agent runtime; the QALABASH organisation is configured on top of that runtime. Adopted as the working decision on 4 December 2026, on the owner's delegation; revisable via AEGIS-001.
 
 ## 2. Intended system
 
@@ -133,6 +133,6 @@ After AEGIS-001 to -009: map every existing crate against them, then decide keep
 
 ## 8. Open questions
 
-- **Q1:** Confirm interpretation A (organisation on a reusable runtime) as the governing reading of AEGIS.
+- **Q1:** Resolved as a working decision (reading A); owner may still override.
 - **Q2:** Which specification to write first? Recommended order is AEGIS-001, then -002, since every other specification depends on the domain model and boundaries.
 - **Q3:** Which AJENTIR v0.2 elements are normative for AEGIS and which are inspiration only? The kernel specification depends on this.

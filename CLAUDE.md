@@ -41,7 +41,7 @@ All three must pass before a crate is called done. CI runs the same commands. Ad
 
 Existing code is an implementation to audit, not the authority. `aegis-journal` (branch `claude/aegis-journal`) is complete and tested but its fit is provisional until AEGIS-004 and AEGIS-008 define what must be stored. The earlier crate queue (gateway, provider, specialists, orchestrator, permits, evidence, sandbox, crypto-agility) is withdrawn; those crates return only as the specifications require.
 
-Specification status: none written yet. Next: AEGIS-001, then AEGIS-002.
+Specification status: AEGIS-001 drafted (`docs/specs/`). Next: AEGIS-002. Reading A (organisation on a reusable runtime) is adopted as the working decision.
 
 ## Domain reminders
 
