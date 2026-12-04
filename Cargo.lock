@@ -14,5 +14,12 @@ name = "aegis-crypto-inventory"
 version = "0.1.0"
 
 [[package]]
+name = "aegis-workflow"
+version = "0.1.0"
+dependencies = [
+ "aegis-types",
+]
+
+[[package]]
 name = "aegis-types"
 version = "0.1.0"
