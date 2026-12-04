@@ -14,7 +14,7 @@ AEGIS runs specialist research, implementation and independent assurance agents 
 
 ## Status
 
-Early foundation: domain types, authority interfaces, workflow replay and a bounded agent runtime. Not production-ready. Durable journals, production permit verification, model adapters and isolated execution are not yet implemented.
+Early foundation: domain types, authority interfaces, workflow replay, a bounded agent runtime and a durable hash-chained event and nonce journal (`aegis-journal`, single-node file storage). Not production-ready. Production permit verification, model adapters, isolated execution, journal replication and head-hash anchoring are not yet implemented.
 
 ## Build
 

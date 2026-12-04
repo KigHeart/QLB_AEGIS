@@ -6,6 +6,7 @@ members = [
     "crates/aegis-crypto-inventory",
     "crates/aegis-workflow",
     "crates/aegis-agent",
+    "crates/aegis-journal",
 ]
 
 [workspace.package]
@@ -19,3 +20,6 @@ missing_docs = "warn"
 
 [workspace.lints.clippy]
 all = "warn"
+
+[workspace.dependencies]
+sha2 = "0.11"
