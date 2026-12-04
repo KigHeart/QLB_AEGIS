@@ -194,9 +194,7 @@ where
             contract: contract.clone(),
             messages: transcript.clone(),
         };
-        let response = provider
-            .complete(&request)
-            .map_err(AgentError::Provider)?;
+        let response = provider.complete(&request).map_err(AgentError::Provider)?;
         turns += 1;
 
         match response {
@@ -218,7 +216,11 @@ where
                 }
 
                 for call in calls {
-                    if !contract.allowed_tools.iter().any(|name| name == &call.tool_name) {
+                    if !contract
+                        .allowed_tools
+                        .iter()
+                        .any(|name| name == &call.tool_name)
+                    {
                         return Err(AgentError::ToolNotAllowed(call.tool_name));
                     }
                     if tool_calls >= limits.max_tool_calls {
@@ -246,8 +248,8 @@ mod tests {
     use aegis_types::{AgentId, AgentRole, TaskId};
 
     use super::{
-        run_agent, AgentContract, AgentError, ModelProvider, ModelRequest, ModelResponse,
-        ProviderError, RunLimits, ToolCall, ToolError, ToolGateway, ToolResult,
+        AgentContract, AgentError, ModelProvider, ModelRequest, ModelResponse, ProviderError,
+        RunLimits, ToolCall, ToolError, ToolGateway, ToolResult, run_agent,
     };
 
     struct ScriptedModel(VecDeque<Result<ModelResponse, ProviderError>>);
@@ -338,27 +340,25 @@ mod tests {
 
     #[test]
     fn tool_budget_is_enforced_before_the_next_execution() {
-        let mut model = ScriptedModel(VecDeque::from([
-            Ok(ModelResponse::ToolCalls {
-                calls: vec![
-                    ToolCall {
-                        call_id: "call-1".to_owned(),
-                        tool_name: "read_source".to_owned(),
-                        arguments: "{}".to_owned(),
-                    },
-                    ToolCall {
-                        call_id: "call-2".to_owned(),
-                        tool_name: "read_source".to_owned(),
-                        arguments: "{}".to_owned(),
-                    },
-                    ToolCall {
-                        call_id: "call-3".to_owned(),
-                        tool_name: "read_source".to_owned(),
-                        arguments: "{}".to_owned(),
-                    },
-                ],
-            }),
-        ]));
+        let mut model = ScriptedModel(VecDeque::from([Ok(ModelResponse::ToolCalls {
+            calls: vec![
+                ToolCall {
+                    call_id: "call-1".to_owned(),
+                    tool_name: "read_source".to_owned(),
+                    arguments: "{}".to_owned(),
+                },
+                ToolCall {
+                    call_id: "call-2".to_owned(),
+                    tool_name: "read_source".to_owned(),
+                    arguments: "{}".to_owned(),
+                },
+                ToolCall {
+                    call_id: "call-3".to_owned(),
+                    tool_name: "read_source".to_owned(),
+                    arguments: "{}".to_owned(),
+                },
+            ],
+        })]));
         let mut gateway = CountingGateway::default();
 
         let result = run_agent(&mut model, &mut gateway, contract(), Vec::new(), limits());
