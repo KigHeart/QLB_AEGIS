@@ -221,18 +221,20 @@ where
                     return Err(AgentError::EmptyToolBatch);
                 }
 
-                for call in calls {
+                if calls.len() > limits.max_tool_calls - tool_calls {
+                    return Err(AgentError::ToolBudgetExceeded);
+                }
+                for call in &calls {
                     if !contract
                         .allowed_tools
                         .iter()
                         .any(|name| name == &call.tool_name)
                     {
-                        return Err(AgentError::ToolNotAllowed(call.tool_name));
+                        return Err(AgentError::ToolNotAllowed(call.tool_name.clone()));
                     }
-                    if tool_calls >= limits.max_tool_calls {
-                        return Err(AgentError::ToolBudgetExceeded);
-                    }
+                }
 
+                for call in calls {
                     let result = gateway
                         .execute(&contract.agent_id, &contract.task_id, &call)
                         .map_err(AgentError::Tool)?;
@@ -370,6 +372,6 @@ mod tests {
         let result = run_agent(&mut model, &mut gateway, contract(), Vec::new(), limits());
 
         assert_eq!(result, Err(AgentError::ToolBudgetExceeded));
-        assert_eq!(gateway.0, 2);
+        assert_eq!(gateway.0, 0);
     }
 }
