@@ -87,9 +87,7 @@ impl TaskState {
     /// Whether a transition from this state to another state is permitted.
     #[must_use]
     pub const fn can_transition_to(self, next: Self) -> bool {
-        use TaskState::{
-            Accepted, AwaitingReview, Blocked, Cancelled, Ready, Rejected, Running,
-        };
+        use TaskState::{Accepted, AwaitingReview, Blocked, Cancelled, Ready, Rejected, Running};
 
         matches!(
             (self, next),
